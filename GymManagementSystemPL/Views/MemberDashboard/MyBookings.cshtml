@@ -1,0 +1,63 @@
+﻿@model IEnumerable<GymManagementSystemBLL.ViewModels.MemberViewModels.MemberBookingViewModel>
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">My Bookings</h2>
+
+    <div class="card shadow-sm p-4 mt-3">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Session</th>
+                            <th>Category</th>
+                            <th>Trainer</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td>@booking.SessionDescription</td>
+                                <td>@(booking.CategoryName ?? "N/A")</td>
+                                <td>@(booking.TrainerName ?? "N/A")</td>
+                                <td>@booking.StartDate.ToString("dd/MM/yyyy hh:mm tt")</td>
+                                <td>@booking.EndDate.ToString("dd/MM/yyyy hh:mm tt")</td>
+
+                                <td>
+                                    @if (booking.IsAttended)
+                                    {
+                                        <span class="badge bg-success">Attended</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">Not Attended</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                You do not have any bookings yet.
+            </div>
+        }
+    </div>
+
+    <a asp-controller="MemberDashboard" asp-action="Index" class="btn btn-outline-primary mt-3">
+        Back to Dashboard
+    </a>
+</div>

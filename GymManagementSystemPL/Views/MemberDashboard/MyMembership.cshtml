@@ -1,0 +1,28 @@
+﻿@model GymManagementSystemBLL.ViewModels.MemberViewModels.MemberViewModel
+
+@{
+    ViewData["Title"] = "My Membership";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">My Membership</h2>
+
+    <div class="card shadow-sm p-4 mt-3">
+        @if (!string.IsNullOrWhiteSpace(Model.PlanName))
+        {
+            <p><strong>Plan:</strong> @Model.PlanName</p>
+            <p><strong>Start Date:</strong> @Model.MembershipStratDate</p>
+            <p><strong>End Date:</strong> @Model.MembershipEndDate</p>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                You do not have an active membership.
+            </div>
+        }
+    </div>
+
+    <a asp-controller="MemberDashboard" asp-action="Index" class="btn btn-outline-primary mt-3">
+        Back to Dashboard
+    </a>
+</div>

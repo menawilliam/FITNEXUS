@@ -1,0 +1,145 @@
+﻿@model GymManagementSystemBLL.ViewModels.MemberViewModels.MemberViewModel
+
+@{
+    ViewData["Title"] = "My Body Stats";
+
+    var history = Model.BodyStatsHistory?
+        .OrderBy(x => x.CalculatedAt)
+        .ToList() ?? new List<GymManagementSystemBLL.ViewModels.MemberViewModels.MemberBodyStatsHistoryItemViewModel>();
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">My Body Stats</h2>
+
+    <div class="card shadow-sm p-4 mt-3">
+        <h4>Current Stats</h4>
+
+        <p><strong>BMI:</strong> @(Model.BMI?.ToString("0.00") ?? "N/A")</p>
+        <p><strong>TDEE:</strong> @(Model.TDEE?.ToString("0") ?? "N/A")</p>
+        <p><strong>Maintenance Calories:</strong> @(Model.MaintenanceCalories?.ToString("0") ?? "N/A")</p>
+    </div>
+
+    <div class="card shadow-sm p-4 mt-4">
+        <h4>Body Stats History</h4>
+
+        @if (history.Any())
+        {
+            <table class="table table-bordered table-hover mt-3">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Weight</th>
+                        <th>BMI</th>
+                        <th>TDEE</th>
+                        <th>Maintenance</th>
+                        <th>Cutting</th>
+                        <th>Bulking</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in history.OrderByDescending(x => x.CalculatedAt))
+                    {
+                        <tr>
+                            <td>@item.CalculatedAt.ToString("dd/MM/yyyy hh:mm tt")</td>
+                            <td>@item.WeightKg</td>
+                            <td>@item.BMI.ToString("0.##")</td>
+                            <td>@item.TDEE.ToString("0")</td>
+                            <td>@item.MaintenanceCalories.ToString("0")</td>
+                            <td>@item.CuttingCalories.ToString("0")</td>
+                            <td>@item.BulkingCalories.ToString("0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <hr />
+
+            <h4>Progress Chart</h4>
+            <canvas id="bodyStatsChart" height="120"></canvas>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                No body stats history found.
+            </div>
+        }
+    </div>
+
+    <a asp-controller="MemberDashboard" asp-action="Index" class="btn btn-outline-primary mt-3">
+        Back to Dashboard
+    </a>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const labels = [
+            @foreach (var item in history)
+            {
+                    @Html.Raw($"'{item.CalculatedAt:dd/MM}',")
+            }
+        ];
+
+        const bmiData = [
+            @foreach (var item in history)
+            {
+                    @Html.Raw($"{item.BMI},")
+            }
+        ];
+
+        const weightData = [
+            @foreach (var item in history)
+            {
+                    @Html.Raw($"{item.WeightKg},")
+            }
+        ];
+
+        const tdeeData = [
+            @foreach (var item in history)
+            {
+                    @Html.Raw($"{item.TDEE},")
+            }
+        ];
+
+        const ctx = document.getElementById('bodyStatsChart');
+
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'BMI',
+                            data: bmiData,
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Weight (kg)',
+                            data: weightData,
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'TDEE',
+                            data: tdeeData,
+                            borderWidth: 2,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+}

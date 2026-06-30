@@ -1,0 +1,117 @@
+﻿@model IEnumerable<GymManagementSystemBLL.ViewModels.SessionViewModels.SessionMemberViewModel>
+
+@{
+    ViewData["Title"] = "Session Members";
+}
+
+<h2>Session Members</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No members booked this session yet.
+    </div>
+}
+else
+{
+    <table class="table table-bordered mt-3">
+
+        <thead>
+            <tr>
+                <th>Member Name</th>
+                <th>Attendance</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.MemberName
+                    </td>
+
+                    <td>
+                        @if (item.IsAttended)
+                        {
+                            <span class="badge bg-success">Present</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (item.CheckInTime.HasValue)
+                        {
+                            @item.CheckInTime.Value.ToString("dd/MM/yyyy hh:mm tt")
+                        }
+                        else
+                        {
+                            <span class="text-muted">N/A</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (item.CheckOutTime.HasValue)
+                        {
+                            @item.CheckOutTime.Value.ToString("dd/MM/yyyy hh:mm tt")
+                        }
+                        else
+                        {
+                            <span class="text-muted">N/A</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (!item.CheckInTime.HasValue)
+                        {
+                            <form asp-controller="TrainerDashboard"
+                                  asp-action="CheckIn"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="memberId" value="@item.MemberId" />
+                                <input type="hidden" name="sessionId" value="@item.SessionId" />
+
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Check In
+                                </button>
+                            </form>
+                        }
+                        else if (!item.CheckOutTime.HasValue)
+                        {
+                            <form asp-controller="TrainerDashboard"
+                                  asp-action="CheckOut"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="memberId" value="@item.MemberId" />
+                                <input type="hidden" name="sessionId" value="@item.SessionId" />
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Check Out
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                Completed
+                            </span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+}

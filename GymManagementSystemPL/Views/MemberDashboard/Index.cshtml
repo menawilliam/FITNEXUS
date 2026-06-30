@@ -1,0 +1,53 @@
+﻿@model GymManagementSystemBLL.ViewModels.MemberViewModels.MemberViewModel
+
+@{
+    ViewData["Title"] = "Member Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">Welcome @Model.Name</h2>
+
+    <div class="alert alert-success mt-3">
+        You are logged in as Member successfully.
+    </div>
+
+    <div class="row mt-4 g-3">
+
+        <div class="col-md-3">
+            <a asp-controller="MemberDashboard" asp-action="Profile" class="text-decoration-none text-dark">
+                <div class="card shadow-sm p-3 h-100">
+                    <h5>Profile</h5>
+                    <p>View your personal data.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="MemberDashboard" asp-action="MyMembership" class="text-decoration-none text-dark">
+                <div class="card shadow-sm p-3 h-100">
+                    <h5>My Membership</h5>
+                    <p>View your active membership.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="MemberDashboard" asp-action="MyBookings" class="text-decoration-none text-dark">
+                <div class="card shadow-sm p-3 h-100">
+                    <h5>My Bookings</h5>
+                    <p>View your booked sessions.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="MemberDashboard" asp-action="MyBodyStats" class="text-decoration-none text-dark">
+                <div class="card shadow-sm p-3 h-100">
+                    <h5>My Body Stats</h5>
+                    <p>View calories and body stats.</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>

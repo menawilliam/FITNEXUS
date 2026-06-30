@@ -1,0 +1,22 @@
+﻿@model GymManagementSystemBLL.ViewModels.MemberViewModels.MemberViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">My Profile</h2>
+
+    <div class="card shadow-sm p-4 mt-3">
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Phone:</strong> @Model.Phone</p>
+        <p><strong>Gender:</strong> @Model.Gender</p>
+        <p><strong>Date Of Birth:</strong> @Model.DateOfBirth</p>
+        <p><strong>Address:</strong> @Model.Address</p>
+    </div>
+
+    <a asp-controller="MemberDashboard" asp-action="Index" class="btn btn-outline-primary mt-3">
+        Back to Dashboard
+    </a>
+</div>
