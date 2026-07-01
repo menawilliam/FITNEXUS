@@ -1,6 +1,7 @@
 bin/
 obj/
 .vs/
+.dart_tool/
+.idea/
 *.user
 *.suo
-
