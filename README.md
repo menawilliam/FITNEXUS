@@ -12,6 +12,43 @@ The system helps gyms manage members, trainers, memberships, sessions, attendanc
 
 ---
 
+## Screenshots
+
+### Login Page
+![Login Page](docs/screenshots/login-page.png)
+
+### Members List
+![Members List](docs/screenshots/members-list.png)
+
+### Member Dashboard
+![Member Dashboard](docs/screenshots/member-dashboard.png)
+
+### Trainer Dashboard
+![Trainer Dashboard](docs/screenshots/trainer-dashboard.png)
+
+### Create Session
+![Create Session](docs/screenshots/create-session.png)
+
+### Session Details and Attendance
+![Session Details and Attendance](docs/screenshots/session-details-attendance.png)
+
+### Session Members Attendance
+![Session Members Attendance](docs/screenshots/session-members-attendance.png)
+
+### Attendance Page
+![Attendance Page](docs/screenshots/attendance-page.png)
+
+### TDEE Calculator
+![TDEE Calculator](docs/screenshots/tdee-calculator.png)
+
+### TDEE Calculator Result
+![TDEE Calculator Result](docs/screenshots/tdee-calculator2.png)
+
+### TDEE Calculator History
+![TDEE Calculator History](docs/screenshots/tdee-calculator3.png)
+
+---
+
 ## Technologies Used
 
 - ASP.NET Core MVC
@@ -121,3 +158,4 @@ Used to inject services and repositories into controllers and classes.
 
 ```bash
 Update-Database
+```
