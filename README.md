@@ -148,6 +148,19 @@ Used to inject services and repositories into controllers and classes.
 
 ---
 
+## Demo Accounts
+
+You can use the following demo accounts to test the system roles:
+
+| Role | Email | Password |
+|---|---|---|
+| SuperAdmin | superadmin.demo@fitnexus.com | SuperAdmin@123 |
+| Admin | admin.demo@fitnexus.com | Admin@123 |
+| Trainer | trainer.demo@fitnexus.com | Trainer@123 |
+| Member | member.demo@fitnexus.com | Member@123 |
+
+---
+
 ## How to Run the Project
 
 1. Clone the repository.
@@ -159,3 +172,11 @@ Used to inject services and repositories into controllers and classes.
 ```bash
 Update-Database
 ```
+
+6. Run the project.
+7. Login using one of the demo accounts listed above.
+
+
+
+
+
