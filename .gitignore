@@ -5,3 +5,9 @@ obj/
 .idea/
 *.user
 *.suo
+
+gym_mobile/
+lib/
+pubspec.yaml
+pubspec.lock
+.flutter-plugins-dependencies
